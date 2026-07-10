@@ -12,16 +12,7 @@ const randomNumber = Math.floor(Math.random()*3);
     return "Scissors"
  }
 }
-//  now, we ask the user to select one of the options 
-function getHumanChoice (){
-    human= prompt("Enter one option: Rock OR Paper OR Scissors: ");
-    return human;
-}
 
-//  we want to track scores later
-let humanScore = 0
-
-let computerScore = 0
 
 //  now we want to play  the game using inputs from user and computer, we create a function with
 // two parameters representing the choices, defines what is considered a win , lose and a draw.
@@ -43,29 +34,68 @@ humanChoice === "Scissors" && computerChoice === "Paper"
 }
 
 }
-const humanSelected =getHumanChoice()
 
-const computerSelected = getComputerChoice()
-// now we play the game 5 times, and check the overall winner
-function playGame(){
-console.log(playRound(getHumanChoice(), getComputerChoice()));
-console.log(playRound(getHumanChoice(), getComputerChoice()));
-console.log(playRound(getHumanChoice(), getComputerChoice()));
-console.log(playRound(getHumanChoice(), getComputerChoice()));
-console.log(playRound(getHumanChoice(), getComputerChoice()));
+// Scores
+let humanScore = 0;
+let computerScore = 0;
 
-console.log("Human: " + humanScore)
-console.log("Computer: " + computerScore)
+// Choices
+const choices = ["Rock", "Paper", "Scissors"];
 
-if (humanScore > computerScore){
-   console.log ("You Win")
-} else if (humanScore = computerScore){
-   console.log("You Draw")
-} else {
-   console.log("You Lose")
-}
+// Create buttons
+choices.forEach(choice => {
+    const button = document.createElement("button");
+    button.textContent = choice;
+    document.body.append(button);
+});
 
-}
+// Create results area
+const resultsDiv = document.createElement("div");
+document.body.append(resultsDiv);
+
+// Event delegation
+document.body.addEventListener("click", (event) => {
+    // Ignore clicks that aren't buttons
+    if (event.target.tagName !== "BUTTON") return;
+      if (event.target.id === "reset") return;
+
+    // Stop the game if someone already won
+    if (humanScore === 5 || computerScore === 5) return;
+
+    const humanChoice = event.target.textContent;
+    const computerChoice = getComputerChoice();
+
+    const result = playRound(humanChoice, computerChoice);
+
+    // Display results
+    resultsDiv.innerHTML = `
+        <p>${result}</p>
+        <p><strong>Player:</strong> ${humanScore} |
+        <strong>Computer:</strong> ${computerScore}</p>
+    `;
+
+    // Check for winner
+    if (humanScore === 5) {
+        resultsDiv.innerHTML += `<h2>You won the game!</h2>`;
+    } else if (computerScore === 5) {
+        resultsDiv.innerHTML += `<h2>Computer wins the game!</h2>`;
+    }
+
+});
+   
 
 
-playGame()
+    const reset = document.createElement('button');
+    reset.textContent = 'Reset'
+    reset.id = "reset";
+
+    document.body.append(reset);
+
+    reset.addEventListener('click', ()=>{
+      humanScore = 0
+      computerScore = 0
+      resultsDiv.textContent = 'Select to play again'
+    })
+
+
+
